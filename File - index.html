@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funkie Studios</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&amp;family=Orbitron:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0e27;
+      --surface: #0f1535;
+      --text-primary: #e0f0ff;
+      --accent-primary: #00b4ff;
+      --accent-secondary: #0080ff;
+    }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+    }
+    .font-display { font-family: 'Orbitron', sans-serif; }
+    
+    .lightning-glow {
+      filter: drop-shadow(0 0 8px var(--accent-primary)) drop-shadow(0 0 20px var(--accent-primary));
+    }
+    
+    .card-glow {
+      box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.1), 0 4px 30px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+    .card-glow:hover {
+      box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.3), 0 8px 40px rgba(0, 255, 136, 0.15);
+      transform: translateY(-4px);
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-primary);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .search-container {
+      background: rgba(20, 20, 31, 0.9);
+      border: 1px solid rgba(0, 255, 136, 0.2);
+      backdrop-filter: blur(10px);
+    }
+    
+    .dev-card {
+      background: linear-gradient(135deg, rgba(20, 20, 31, 0.9) 0%, rgba(30, 30, 45, 0.9) 100%);
+    }
+    
+    .section-hidden { display: none; }
+    .section-visible { display: block; }
+    
+    @keyframes pulse-glow {
+      0%, 100% { filter: drop-shadow(0 0 8px var(--accent-primary)); }
+      50% { filter: drop-shadow(0 0 20px var(--accent-primary)) drop-shadow(0 0 40px var(--accent-primary)); }
+    }
+    
+    .logo-animate:hover svg {
+      animation: pulse-glow 1.5s ease-in-out infinite;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .log-entry {
+      border-left: 3px solid var(--accent-primary);
+      transition: all 0.3s ease;
+    }
+    .log-entry:hover {
+      border-left-color: var(--accent-secondary);
+      background: rgba(0, 255, 136, 0.05);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary) 0%, #00cc6a 100%);
+      color: var(--bg-dark);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+    }
+    
+    .news-badge {
+      background: var(--accent-secondary);
+      font-size: 0.65rem;
+    }
+    
+    .search-result {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .search-result:hover {
+      background: rgba(0, 255, 136, 0.1);
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'funkie-dark': '#0a0a0f',
+            'funkie-surface': '#14141f',
+            'funkie-text': '#e8e8f0',
+            'funkie-accent': '#00ff88',
+            'funkie-secondary': '#ff6b35'
+          }
+        }
+      }
+    }
+  </script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="min-h-full w-full overflow-auto" style="background: linear-gradient(180deg, #0a0a0f 0%, #0f0f18 50%, #0a0a0f 100%);"><!-- Header -->
+   <header class="sticky top-0 z-50 bg-funkie-dark/95 backdrop-blur-md border-b border-funkie-accent/20">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+     <div class="flex items-center justify-between"><!-- Logo --> <a href="#home" class="logo-animate flex items-center gap-3 group" onclick="navigateTo('home')">
+       <svg class="w-10 h-10 md:w-12 md:h-12 lightning-glow" viewbox="0 0 48 48" fill="none"><path d="M28 4L12 26H22L18 44L36 20H25L28 4Z" fill="#00d4ff" stroke="#00d4ff" stroke-width="1" /> <path d="M28 4L12 26H22L18 44L36 20H25L28 4Z" fill="url(#lightning-grad)" /> <defs>
+         <lineargradient id="lightning-grad" x1="12" y1="4" x2="36" y2="44" gradientunits="userSpaceOnUse">
+          <stop stop-color="#00d4ff" />
+          <stop offset="1" stop-color="#0099ff" />
+         </lineargradient>
+        </defs>
+       </svg><span class="font-display text-xl md:text-2xl font-bold tracking-wider">FUNKIE<span class="text-funkie-accent">.</span></span> </a> <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-sm font-semibold uppercase tracking-wider active" onclick="navigateTo('home')" data-nav="home">Home</a> <a href="#devlog" class="nav-link text-sm font-semibold uppercase tracking-wider" onclick="navigateTo('devlog')" data-nav="devlog">Dev Log</a> <a href="#news" class="nav-link text-sm font-semibold uppercase tracking-wider" onclick="navigateTo('news')" data-nav="news">News</a> <a href="#crew" class="nav-link text-sm font-semibold uppercase tracking-wider" onclick="navigateTo('crew')" data-nav="crew">The Crew</a> <a href="#youtube" class="nav-link text-sm font-semibold uppercase tracking-wider" onclick="navigateTo('youtube')" data-nav="youtube">YouTube</a>
+      </nav><!-- Search & Mobile Menu -->
+      <div class="flex items-center gap-3"><button onclick="toggleSearch()" class="p-2 rounded-lg hover:bg-funkie-surface transition-colors" aria-label="Search">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg></button> <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-funkie-surface transition-colors" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg></button>
+      </div>
+     </div><!-- Mobile Nav -->
+     <nav id="mobile-nav" class="hidden md:hidden mt-4 pb-2 border-t border-funkie-accent/20 pt-4">
+      <div class="flex flex-col gap-3"><a href="#home" class="nav-link text-sm font-semibold uppercase tracking-wider py-2" onclick="navigateTo('home'); toggleMobileMenu();" data-nav="home">Home</a> <a href="#devlog" class="nav-link text-sm font-semibold uppercase tracking-wider py-2" onclick="navigateTo('devlog'); toggleMobileMenu();" data-nav="devlog">Dev Log</a> <a href="#news" class="nav-link text-sm font-semibold uppercase tracking-wider py-2" onclick="navigateTo('news'); toggleMobileMenu();" data-nav="news">News</a> <a href="#crew" class="nav-link text-sm font-semibold uppercase tracking-wider py-2" onclick="navigateTo('crew'); toggleMobileMenu();" data-nav="crew">The Crew</a> <a href="#youtube" class="nav-link text-sm font-semibold uppercase tracking-wider py-2" onclick="navigateTo('youtube'); toggleMobileMenu();" data-nav="youtube">YouTube</a>
+      </div>
+     </nav>
+    </div>
+   </header><!-- Search Modal -->
+   <div id="search-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="search-container w-full max-w-xl rounded-2xl p-6">
+     <div class="flex items-center gap-3 mb-4">
+      <svg class="w-5 h-5 text-funkie-accent" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg><input type="text" id="search-input" placeholder="Search sections..." class="flex-1 bg-transparent border-none outline-none text-lg" oninput="handleSearch(this.value)"> <button onclick="toggleSearch()" class="p-2 hover:bg-funkie-surface rounded-lg transition-colors">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div id="search-results" class="space-y-2">
+      <div class="search-result p-3 rounded-lg" onclick="navigateTo('home'); toggleSearch();">
+       <p class="font-semibold text-funkie-accent">Home</p>
+       <p class="text-sm text-funkie-text/60">Main landing page &amp; studio overview</p>
+      </div>
+      <div class="search-result p-3 rounded-lg" onclick="navigateTo('devlog'); toggleSearch();">
+       <p class="font-semibold text-funkie-accent">Dev Log</p>
+       <p class="text-sm text-funkie-text/60">Funkie Football development updates</p>
+      </div>
+      <div class="search-result p-3 rounded-lg" onclick="navigateTo('news'); toggleSearch();">
+       <p class="font-semibold text-funkie-accent">News</p>
+       <p class="text-sm text-funkie-text/60">Latest announcements &amp; updates</p>
+      </div>
+      <div class="search-result p-3 rounded-lg" onclick="navigateTo('crew'); toggleSearch();">
+       <p class="font-semibold text-funkie-accent">The Crew</p>
+       <p class="text-sm text-funkie-text/60">Meet Shaun &amp; Xande</p>
+      </div>
+      <div class="search-result p-3 rounded-lg" onclick="navigateTo('youtube'); toggleSearch();">
+       <p class="font-semibold text-funkie-accent">YouTube</p>
+       <p class="text-sm text-funkie-text/60">Watch our channel &amp; videos</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Main Content -->
+   <main class="max-w-7xl mx-auto px-4 py-8"><!-- Home Section -->
+    <section id="section-home" class="section-visible"><!-- Hero -->
+     <div class="text-center py-12 md:py-20">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-funkie-surface border border-funkie-accent/30 mb-6"><span class="w-2 h-2 rounded-full bg-funkie-accent animate-pulse"></span> <span class="text-sm font-medium">Now Developing: Funkie Football</span>
+      </div>
+      <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-black mb-4"><span class="gradient-text" id="studio-name">FUNKIE STUDIOS</span></h1>
+      <p class="text-lg md:text-xl text-funkie-text/70 max-w-2xl mx-auto mb-8" id="tagline-text">Crafting electrifying gaming experiences that spark joy and ignite competition.</p>
+      <div class="flex flex-wrap justify-center gap-4"><button onclick="navigateTo('devlog')" class="btn-primary px-8 py-3 rounded-xl font-display uppercase tracking-wider"> View Dev Log </button> <button onclick="navigateTo('crew')" class="px-8 py-3 rounded-xl border border-funkie-accent/50 hover:bg-funkie-accent/10 transition-colors font-display uppercase tracking-wider"> Meet The Team </button>
+      </div>
+     </div><!-- Featured Game -->
+     <div class="card-glow rounded-2xl overflow-hidden bg-funkie-surface mb-12">
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="p-8 flex flex-col justify-center"><span class="text-funkie-secondary font-semibold text-sm uppercase tracking-wider mb-2">Featured Project</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">FUNKIE FOOTBALL</h2>
+        <p class="text-funkie-text/70 mb-6" id="game-desc-text">An arcade-style football experience with explosive gameplay, vibrant visuals, and competitive multiplayer action. Score goals, pull off insane tricks, and dominate the pitch!</p>
+        <div class="flex flex-wrap gap-3"><span class="px-3 py-1 rounded-full bg-funkie-accent/20 text-funkie-accent text-sm">Arcade Sports</span> <span class="px-3 py-1 rounded-full bg-funkie-secondary/20 text-funkie-secondary text-sm">Multiplayer</span> <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-sm">In Development</span>
+        </div>
+       </div>
+       <div class="relative h-64 md:h-auto bg-gradient-to-br from-funkie-accent/20 via-funkie-surface to-funkie-secondary/20 flex items-center justify-center">
+        <svg class="w-32 h-32 opacity-30" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="45" stroke="#00d4ff" stroke-width="2" /> <path d="M50 15 L50 85 M15 50 L85 50" stroke="#00d4ff" stroke-width="2" /> <circle cx="50" cy="50" r="15" stroke="#0099ff" stroke-width="2" />
+        </svg>
+        <div class="absolute inset-0 flex items-center justify-center"><span class="font-display text-6xl font-black text-funkie-accent/20">⚽</span>
+        </div>
+       </div>
+      </div>
+     </div><!-- Quick Stats -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+      <div class="card-glow bg-funkie-surface rounded-xl p-6 text-center">
+       <p class="font-display text-3xl font-bold text-funkie-accent">2</p>
+       <p class="text-sm text-funkie-text/60 mt-1">Developers</p>
+      </div>
+      <div class="card-glow bg-funkie-surface rounded-xl p-6 text-center">
+       <p class="font-display text-3xl font-bold text-funkie-secondary">1</p>
+       <p class="text-sm text-funkie-text/60 mt-1">Game in Dev</p>
+      </div>
+      <div class="card-glow bg-funkie-surface rounded-xl p-6 text-center">
+       <p class="font-display text-3xl font-bold text-purple-400">∞</p>
+       <p class="text-sm text-funkie-text/60 mt-1">Passion</p>
+      </div>
+      <div class="card-glow bg-funkie-surface rounded-xl p-6 text-center">
+       <p class="font-display text-3xl font-bold text-cyan-400">24/7</p>
+       <p class="text-sm text-funkie-text/60 mt-1">Grinding</p>
+      </div>
+     </div>
+    </section><!-- Dev Log Section -->
+    <section id="section-devlog" class="section-hidden">
+     <div class="mb-8">
+      <h2 class="font-display text-3xl md:text-4xl font-bold mb-2"><span class="text-funkie-accent">//</span> DEV LOG</h2>
+      <p class="text-funkie-text/60">Follow the journey of Funkie Football development</p>
+     </div>
+     <div class="space-y-6">
+      <article class="log-entry bg-funkie-surface rounded-xl p-6 pl-8">
+       <div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 rounded-full bg-funkie-accent/20 text-funkie-accent text-xs font-semibold">GAMEPLAY</span> <span class="text-funkie-text/40 text-sm">Dec 15, 2024</span>
+       </div>
+       <h3 class="font-display text-xl font-bold mb-2">New Trick System Implemented</h3>
+       <p class="text-funkie-text/70">Added a brand new skill move system! Players can now perform rainbow flicks, elasticos, and the signature "Funkie Flip" that sends goalkeepers flying. Still tweaking the timing windows.</p>
+      </article>
+      <article class="log-entry bg-funkie-surface rounded-xl p-6 pl-8">
+       <div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 rounded-full bg-funkie-secondary/20 text-funkie-secondary text-xs font-semibold">VISUALS</span> <span class="text-funkie-text/40 text-sm">Dec 10, 2024</span>
+       </div>
+       <h3 class="font-display text-xl font-bold mb-2">Stadium Lighting Overhaul</h3>
+       <p class="text-funkie-text/70">Completely reworked the stadium lighting system. Night games now have that electric atmosphere with dynamic crowd shadows and volumetric light beams. Xande outdid himself on this one!</p>
+      </article>
+      <article class="log-entry bg-funkie-surface rounded-xl p-6 pl-8">
+       <div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-xs font-semibold">MULTIPLAYER</span> <span class="text-funkie-text/40 text-sm">Dec 5, 2024</span>
+       </div>
+       <h3 class="font-display text-xl font-bold mb-2">Online Matches Beta</h3>
+       <p class="text-funkie-text/70">First successful online match! Latency compensation is working better than expected. Shaun managed to score a hat-trick against Xande from across the country. Bragging rights secured.</p>
+      </article>
+      <article class="log-entry bg-funkie-surface rounded-xl p-6 pl-8">
+       <div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-semibold">AUDIO</span> <span class="text-funkie-text/40 text-sm">Nov 28, 2024</span>
+       </div>
+       <h3 class="font-display text-xl font-bold mb-2">Crowd Chants &amp; Commentary</h3>
+       <p class="text-funkie-text/70">Recorded custom crowd chants and implemented dynamic commentary that reacts to gameplay. The "GOOOOOAL!" scream is absolutely perfect. Can't stop scoring just to hear it.</p>
+      </article>
+      <article class="log-entry bg-funkie-surface rounded-xl p-6 pl-8">
+       <div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-semibold">MILESTONE</span> <span class="text-funkie-text/40 text-sm">Nov 20, 2024</span>
+       </div>
+       <h3 class="font-display text-xl font-bold mb-2">Core Gameplay Complete!</h3>
+       <p class="text-funkie-text/70">Major milestone achieved! All core gameplay mechanics are now implemented. Passing, shooting, tackling, and goalkeeping all feel tight and responsive. Time to polish and add the funkie flair!</p>
+      </article>
+     </div>
+    </section><!-- News Section -->
+    <section id="section-news" class="section-hidden">
+     <div class="mb-8">
+      <h2 class="font-display text-3xl md:text-4xl font-bold mb-2"><span class="text-funkie-secondary">//</span> NEWS</h2>
+      <p class="text-funkie-text/60">Latest updates from Funkie Studios</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-6">
+      <article class="card-glow bg-funkie-surface rounded-xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-funkie-accent/30 to-funkie-secondary/30 flex items-center justify-center"><span class="text-6xl">🎮</span>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="news-badge px-2 py-0.5 rounded-full uppercase font-bold">New</span> <span class="text-funkie-text/40 text-sm">Dec 18, 2024</span>
+        </div>
+        <h3 class="font-display text-xl font-bold mb-2">Funkie Football Demo Coming Soon!</h3>
+        <p class="text-funkie-text/70 text-sm">We're preparing a playable demo for early 2025. Sign up for our newsletter to be first in line!</p>
+       </div>
+      </article>
+      <article class="card-glow bg-funkie-surface rounded-xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-purple-500/30 to-cyan-500/30 flex items-center justify-center"><span class="text-6xl">📺</span>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="text-funkie-text/40 text-sm">Dec 12, 2024</span>
+        </div>
+        <h3 class="font-display text-xl font-bold mb-2">New YouTube Series: Behind the Code</h3>
+        <p class="text-funkie-text/70 text-sm">Join us every week as we break down the technical challenges and creative decisions behind Funkie Football.</p>
+       </div>
+      </article>
+      <article class="card-glow bg-funkie-surface rounded-xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-funkie-secondary/30 to-yellow-500/30 flex items-center justify-center"><span class="text-6xl">🏆</span>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="text-funkie-text/40 text-sm">Dec 1, 2024</span>
+        </div>
+        <h3 class="font-display text-xl font-bold mb-2">Indie Dev Spotlight Feature</h3>
+        <p class="text-funkie-text/70 text-sm">Funkie Studios was featured in a popular indie game development podcast. Thanks for all the love!</p>
+       </div>
+      </article>
+      <article class="card-glow bg-funkie-surface rounded-xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-green-500/30 to-funkie-accent/30 flex items-center justify-center"><span class="text-6xl">🚀</span>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="text-funkie-text/40 text-sm">Nov 15, 2024</span>
+        </div>
+        <h3 class="font-display text-xl font-bold mb-2">Funkie Studios Launches!</h3>
+        <p class="text-funkie-text/70 text-sm">We're officially live! Two friends, one dream, and an endless supply of energy drinks. Let's make some games!</p>
+       </div>
+      </article>
+     </div>
+    </section><!-- Crew Section -->
+    <section id="section-crew" class="section-hidden">
+     <div class="mb-8">
+      <h2 class="font-display text-3xl md:text-4xl font-bold mb-2"><span class="text-purple-400">//</span> THE CREW</h2>
+      <p class="text-funkie-text/60">Meet the duo behind the magic</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Shaun -->
+      <div class="dev-card card-glow rounded-2xl p-8">
+       <div class="flex items-start gap-6">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-funkie-accent to-cyan-500 flex items-center justify-center flex-shrink-0"><span class="font-display text-3xl font-black text-funkie-dark">S</span>
+        </div>
+        <div class="flex-1">
+         <h3 class="font-display text-2xl font-bold mb-1">XANDER
+         </h3>
+         <p class="text-funkie-accent text-sm font-semibold mb-4">Lead Developer &amp; Gameplay Wizard</p>
+         <p class="text-funkie-text/70 text-sm mb-4">The mastermind behind Funkie Football's tight controls and addictive gameplay loop. XANDER has been coding since age 12 and has a supernatural ability to make games feel "just right."</p>
+         <div class="flex flex-wrap gap-2"><span class="px-2 py-1 rounded bg-funkie-surface text-xs">C#</span> <span class="px-2 py-1 rounded bg-funkie-surface text-xs">Unity</span> <span class="px-2 py-1 rounded bg-funkie-surface text-xs">Game Design</span> <span class="px-2 py-1 rounded bg-funkie-surface text-xs">Physics</span>
+         </div>
+        </div>
+       </div>
+       <div class="mt-6 pt-6 border-t border-funkie-accent/20">
+        <p class="text-funkie-text/50 text-sm italic">"If the controls don't feel perfect, we're not shipping it."</p>
+       </div>
+      </div><!-- Xande -->
+      <div class="dev-card card-glow rounded-2xl p-8">
+       <div class="flex items-start gap-6">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-funkie-secondary to-yellow-500 flex items-center justify-center flex-shrink-0"><span class="font-display text-3xl font-black text-funkie-dark">X</span>
+        </div>
+        <div class="flex-1">
+         <h3 class="font-display text-2xl font-bold mb-1">SHAUN</h3>
+         <p class="text-funkie-secondary text-sm font-semibold mb-4">Creative Director &amp; Visual Artist</p>
+         <p class="text-funkie-text/70 text-sm mb-4">The creative force bringing Funkie Football's vibrant world to life. Xande transforms concepts into stunning visuals and ensures every pixel radiates that signature funkie energy.</p>
+         <div class="flex flex-wrap gap-2"><span class="px-2 py-1 rounded bg-funkie-surface text-xs">3D Art</span> <span class="px-2 py-1 rounded bg-funkie-surface text-xs">Shaders</span> <span class="px-2 py-1 rounded bg-funkie-surface text-xs">VFX</span> <span class="px-2 py-1 rounded bg-funkie-surface text-xs">UI/UX</span>
+         </div>
+        </div>
+       </div>
+       <div class="mt-6 pt-6 border-t border-funkie-secondary/20">
+        <p class="text-funkie-text/50 text-sm italic">"Every frame should make you want to take a screenshot."</p>
+       </div>
+      </div>
+     </div><!-- Team Photo Placeholder -->
+     <div class="mt-12 card-glow bg-funkie-surface rounded-2xl p-8 text-center">
+      <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-funkie-accent via-purple-500 to-funkie-secondary flex items-center justify-center mb-4"><span class="text-4xl">🤝</span>
+      </div>
+      <h3 class="font-display text-xl font-bold mb-2">Two Devs, One Dream</h3>
+      <p class="text-funkie-text/60 max-w-lg mx-auto">We met through a shared love of arcade sports games and decided to create the football game we always wanted to play. No investors, no publishers—just pure passion and late-night coding sessions.</p>
+     </div>
+    </section><!-- YouTube Section -->
+    <section id="section-youtube" class="section-hidden">
+     <div class="mb-8">
+      <h2 class="font-display text-3xl md:text-4xl font-bold mb-2"><span class="text-red-500">//</span> YOUTUBE</h2>
+      <p class="text-funkie-text/60">Watch, learn, and join the community</p>
+     </div><!-- Channel Banner -->
+     <div class="card-glow bg-gradient-to-r from-red-600/20 via-funkie-surface to-funkie-accent/20 rounded-2xl p-8 mb-8">
+      <div class="flex flex-col md:flex-row items-center gap-6">
+       <div class="w-24 h-24 rounded-full bg-red-600 flex items-center justify-center flex-shrink-0">
+        <svg class="w-12 h-12 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+        </svg>
+       </div>
+       <div class="text-center md:text-left flex-1">
+        <h3 class="font-display text-2xl font-bold mb-1">Funkie Studios</h3>
+        <p class="text-funkie-text/60 mb-4">Dev logs, tutorials, behind-the-scenes, and gameplay reveals</p><a id="youtube-link" href="https://youtube.com/@os" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 btn-primary px-6 py-2 rounded-lg">
+         <svg class="w-5 h-5" viewbox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+         </svg> Subscribe </a>
+       </div>
+      </div>
+     </div><!-- Video Grid -->
+     <h3 class="font-display text-xl font-bold mb-4">Latest Videos</h3>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="card-glow bg-funkie-surface rounded-xl overflow-hidden">
+       <div class="aspect-video bg-gradient-to-br from-funkie-accent/20 to-purple-500/20 flex items-center justify-center relative">
+        <div class="w-14 h-14 rounded-full bg-red-600/90 flex items-center justify-center">
+         <svg class="w-6 h-6 text-white ml-1" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z" />
+         </svg>
+        </div><span class="absolute bottom-2 right-2 px-2 py-0.5 bg-black/80 rounded text-xs">12:34</span>
+       </div>
+       <div class="p-4">
+        <h4 class="font-semibold mb-1 line-clamp-2">Funkie Football - First Gameplay Reveal!</h4>
+        <p class="text-funkie-text/50 text-sm">2.4K views • 1 week ago</p>
+       </div>
+      </div>
+      <div class="card-glow bg-funkie-surface rounded-xl overflow-hidden">
+       <div class="aspect-video bg-gradient-to-br from-funkie-secondary/20 to-yellow-500/20 flex items-center justify-center relative">
+        <div class="w-14 h-14 rounded-full bg-red-600/90 flex items-center justify-center">
+         <svg class="w-6 h-6 text-white ml-1" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z" />
+         </svg>
+        </div><span class="absolute bottom-2 right-2 px-2 py-0.5 bg-black/80 rounded text-xs">18:22</span>
+       </div>
+       <div class="p-4">
+        <h4 class="font-semibold mb-1 line-clamp-2">Behind the Code: Building the Physics Engine</h4>
+        <p class="text-funkie-text/50 text-sm">1.8K views • 2 weeks ago</p>
+       </div>
+      </div>
+      <div class="card-glow bg-funkie-surface rounded-xl overflow-hidden">
+       <div class="aspect-video bg-gradient-to-br from-cyan-500/20 to-funkie-accent/20 flex items-center justify-center relative">
+        <div class="w-14 h-14 rounded-full bg-red-600/90 flex items-center justify-center">
+         <svg class="w-6 h-6 text-white ml-1" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z" />
+         </svg>
+        </div><span class="absolute bottom-2 right-2 px-2 py-0.5 bg-black/80 rounded text-xs">8:45</span>
+       </div>
+       <div class="p-4">
+        <h4 class="font-semibold mb-1 line-clamp-2">Dev Vlog #1: Welcome to Funkie Studios!</h4>
+        <p class="text-funkie-text/50 text-sm">3.1K views • 1 month ago</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="border-t border-funkie-accent/20 mt-16">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+     <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+       <svg class="w-8 h-8" viewbox="0 0 48 48" fill="none"><path d="M28 4L12 26H22L18 44L36 20H25L28 4Z" fill="#00ff88" />
+       </svg><span class="font-display text-sm font-bold">FUNKIE STUDIOS</span>
+      </div>
+      <p class="text-funkie-text/40 text-sm">© 2024 Funkie Studios. All rights reserved.</p>
+      <div class="flex items-center gap-4"><a href="#" class="text-funkie-text/60 hover:text-funkie-accent transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+        </svg></a> <a id="footer-youtube-link" href="https://youtube.com/@funkiestudios" target="_blank" rel="noopener noreferrer" class="text-funkie-text/60 hover:text-red-500 transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+        </svg></a>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      studio_tagline: "Crafting electrifying gaming experiences that spark joy and ignite competition.",
+      game_description: "An arcade-style football experience with explosive gameplay, vibrant visuals, and competitive multiplayer action. Score goals, pull off insane tricks, and dominate the pitch!",
+      youtube_channel_url: "https://youtube.com/@funkiestudios",
+      background_color: "#0a0e1a",
+      surface_color: "#0f1629",
+      text_color: "#e0f0ff",
+      accent_color: "#00d4ff",
+      secondary_color: "#0099ff"
+    };
+
+    // Current section
+    let currentSection = 'home';
+    
+    // Navigation
+    function navigateTo(section) {
+      // Hide all sections
+      document.querySelectorAll('[id^="section-"]').forEach(el => {
+        el.classList.remove('section-visible');
+        el.classList.add('section-hidden');
+      });
+      
+      // Show target section
+      const targetSection = document.getElementById(`section-${section}`);
+      if (targetSection) {
+        targetSection.classList.remove('section-hidden');
+        targetSection.classList.add('section-visible');
+      }
+      
+      // Update nav links
+      document.querySelectorAll('[data-nav]').forEach(link => {
+        link.classList.remove('active');
+        if (link.dataset.nav === section) {
+          link.classList.add('active');
+        }
+      });
+      
+      currentSection = section;
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const nav = document.getElementById('mobile-nav');
+      nav.classList.toggle('hidden');
+    }
+    
+    // Search modal
+    function toggleSearch() {
+      const modal = document.getElementById('search-modal');
+      const input = document.getElementById('search-input');
+      
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        input.focus();
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        input.value = '';
+        handleSearch('');
+      }
+    }
+    
+    // Search handling
+    const sections = [
+      { id: 'home', name: 'Home', desc: 'Main landing page & studio overview' },
+      { id: 'devlog', name: 'Dev Log', desc: 'Funkie Football development updates' },
+      { id: 'news', name: 'News', desc: 'Latest announcements & updates' },
+      { id: 'crew', name: 'The Crew', desc: 'Meet Shaun & Xande' },
+      { id: 'youtube', name: 'YouTube', desc: 'Watch our channel & videos' }
+    ];
+    
+    function handleSearch(query) {
+      const resultsContainer = document.getElementById('search-results');
+      const filteredSections = sections.filter(s => 
+        s.name.toLowerCase().includes(query.toLowerCase()) ||
+        s.desc.toLowerCase().includes(query.toLowerCase())
+      );
+      
+      resultsContainer.innerHTML = filteredSections.map(s => `
+        <div class="search-result p-3 rounded-lg" onclick="navigateTo('${s.id}'); toggleSearch();">
+          <p class="font-semibold text-funkie-accent">${s.name}</p>
+          <p class="text-sm text-funkie-text/60">${s.desc}</p>
+        </div>
+      `).join('');
+    }
+    
+    // Close search on escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('search-modal');
+        if (!modal.classList.contains('hidden')) {
+          toggleSearch();
+        }
+      }
+    });
+
+    // Element SDK Integration
+    async function onConfigChange(config) {
+      // Update tagline
+      const taglineEl = document.getElementById('tagline-text');
+      if (taglineEl) {
+        taglineEl.textContent = config.studio_tagline || defaultConfig.studio_tagline;
+      }
+      
+      // Update game description
+      const gameDescEl = document.getElementById('game-desc-text');
+      if (gameDescEl) {
+        gameDescEl.textContent = config.game_description || defaultConfig.game_description;
+      }
+      
+      // Update YouTube links
+      const youtubeUrl = config.youtube_channel_url || defaultConfig.youtube_channel_url;
+      const youtubeLink = document.getElementById('youtube-link');
+      const footerYoutubeLink = document.getElementById('footer-youtube-link');
+      if (youtubeLink) youtubeLink.href = youtubeUrl;
+      if (footerYoutubeLink) footerYoutubeLink.href = youtubeUrl;
+      
+      // Update colors
+      const root = document.documentElement;
+      root.style.setProperty('--bg-dark', config.background_color || defaultConfig.background_color);
+      root.style.setProperty('--surface', config.surface_color || defaultConfig.surface_color);
+      root.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
+      root.style.setProperty('--accent-primary', config.accent_color || defaultConfig.accent_color);
+      root.style.setProperty('--accent-secondary', config.secondary_color || defaultConfig.secondary_color);
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              window.elementSdk.setConfig({ accent_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              window.elementSdk.setConfig({ secondary_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["studio_tagline", config.studio_tagline || defaultConfig.studio_tagline],
+        ["game_description", config.game_description || defaultConfig.game_description],
+        ["youtube_channel_url", config.youtube_channel_url || defaultConfig.youtube_channel_url]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9db4a2c07216a928',t:'MTc3MzMzNzc2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
